@@ -8,9 +8,12 @@ Administrators use `/loggy list` to see registered targets and
 registered provider ID, and `all` are valid targets.
 
 Loggy targets Java 21 and Minecraft 1.21.1 on Fabric or NeoForge 21.1.215. The source repository is
-[`rhettl/loggy-mclogface`](https://github.com/rhettl/loggy-mclogface). Its public
-Maven coordinates are `io.github.rhettl:loggy-mclogface:<version>`; the initial
-release is not published yet while the reporting runtime is integrated.
+[`rhettl/loggy-mclogface`](https://github.com/rhettl/loggy-mclogface). Use the matching Maven dependency for your loader.
+
+| Loader | Coordinate |
+| --- | --- |
+| Fabric | `io.github.rhettl:loggy-mclogface:0.2.2` |
+| NeoForge | `io.github.rhettl:loggy-mclogface-neoforge:0.2.2` |
 
 ## Commands
 
@@ -75,9 +78,7 @@ Neither loader requires Architectury API. The server command and chat link work
 without a client companion. Clipboard notification requires a negotiated channel.
 
 The build stages both artifacts under `build/maven-repository` and tests each
-dependency graph in a separate JVM. The local NeoForge coordinate is
-`io.github.rhettl:loggy-mclogface-neoforge`. The Pages release job still
-targets the Fabric artifact. Shared code lives in `src/main` and `src/sharedClient`.
+dependency graph in a separate JVM. The Pages release job publishes both artifacts together. Shared code lives in `src/main` and `src/sharedClient`.
 The two builds compile different LoggyPlatform implementations into their jars.
 
 ## Use Loggy from another Fabric mod
@@ -91,7 +92,7 @@ repositories {
 }
 
 dependencies {
-    val loggy = modImplementation("io.github.rhettl:loggy-mclogface:0.1.0")
+    val loggy = modImplementation("io.github.rhettl:loggy-mclogface:0.2.2")
     include(loggy)
 }
 ```

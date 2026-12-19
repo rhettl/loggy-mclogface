@@ -91,7 +91,7 @@ val verifyPublishedConsumer by tasks.registering(Exec::class) {
     dependsOn("publishMavenJavaPublicationToLocalMavenRepository", ":neoforge:publishMavenJavaPublicationToLocalMavenRepository")
     commandLine(file("gradlew").absolutePath, "--no-daemon", "-p",
         file("verification/consumer").absolutePath, "run", "runNeoForge", "--quiet",
-        "-PneoRepository=${layout.buildDirectory.dir("maven-repository").get().asFile.toURI()}",
+        "-PneoRepository=$localPublicationRepository",
         "-PloggyVersion=${project.version}", "-PloggyRepository=$localPublicationRepository")
 }
 tasks.check { dependsOn(verifyPublishedConsumer) }

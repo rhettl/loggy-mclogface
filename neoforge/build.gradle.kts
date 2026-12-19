@@ -55,7 +55,7 @@ publishing {
     repositories {
         maven {
             name = "LocalMaven"
-            url = rootProject.layout.buildDirectory.dir("maven-repository").get().asFile.toURI()
+            url = rootProject.uri(findProperty("mavenRepositoryDir") ?: rootProject.layout.buildDirectory.dir("maven-repository"))
         }
     }
 }
