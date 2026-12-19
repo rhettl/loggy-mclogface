@@ -1,0 +1,109 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.rhettl",
+    "module": "loggy-mclogface",
+    "version": "0.2.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "loggy-mclogface-0.2.2.jar",
+          "url": "loggy-mclogface-0.2.2.jar",
+          "size": 136704,
+          "sha512": "e5cb0d8d8cf36018b0e695c1d2ca9fcdd0f8be9be7e4b028d5bcff9385b2abe23c7e7d119c37b32ef9ce53c6b88841c1235632d2c0ea7dc8668641125ed04e7b",
+          "sha256": "94da3fdaa979406612420aee22ef1f44815e6d20a967314d501b17759d111b32",
+          "sha1": "90b5a7c6732d68a74400a174cc5ba3b9c9095f98",
+          "md5": "624ebffb52f955c5201de6b14c74b333"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "gs.mclo",
+          "module": "api",
+          "version": {
+            "requires": "6.2.1"
+          },
+          "excludes": [
+            {
+              "group": "com.google.code.gson",
+              "module": "gson"
+            }
+          ]
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.18.0"
+          }
+        },
+        {
+          "group": "net.fabricmc.fabric-api",
+          "module": "fabric-api",
+          "version": {
+            "requires": "0.116.9+1.21.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "loggy-mclogface-0.2.2.jar",
+          "url": "loggy-mclogface-0.2.2.jar",
+          "size": 136704,
+          "sha512": "e5cb0d8d8cf36018b0e695c1d2ca9fcdd0f8be9be7e4b028d5bcff9385b2abe23c7e7d119c37b32ef9ce53c6b88841c1235632d2c0ea7dc8668641125ed04e7b",
+          "sha256": "94da3fdaa979406612420aee22ef1f44815e6d20a967314d501b17759d111b32",
+          "sha1": "90b5a7c6732d68a74400a174cc5ba3b9c9095f98",
+          "md5": "624ebffb52f955c5201de6b14c74b333"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "loggy-mclogface-0.2.2-sources.jar",
+          "url": "loggy-mclogface-0.2.2-sources.jar",
+          "size": 27653,
+          "sha512": "1af39d19747a07821ed7d32c9e6f3e19ea84fe57fdc4dc55f35dc5fdd8a45e12660acc3c55b9c22adb25cc5f36ab14522cc0be45ffcaf59d2eaba64b9e9f1fc7",
+          "sha256": "e1b18a06368737377d7c79b027ee5bec9a292d662488a63d64f38ab10f65ccad",
+          "sha1": "ed6bddd38bd08aa5a4cc666cf6f7b0fc378afc04",
+          "md5": "1d4845c51f670013649588a1a7ce5290"
+        }
+      ]
+    }
+  ]
+}

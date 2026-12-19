@@ -1,0 +1,95 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.rhettl",
+    "module": "loggy-mclogface-neoforge",
+    "version": "0.2.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "loggy-mclogface-neoforge-0.2.2.jar",
+          "url": "loggy-mclogface-neoforge-0.2.2.jar",
+          "size": 134987,
+          "sha512": "84b47268ad5cccda36d34d5c6d00ad8f9f65a49441439569aafcead22ec395d7b978ac55e70f37853ea1ea7a1fd8e35cece6774d13372eb34c34a4ecac33ea1a",
+          "sha256": "4c7cf8ff855a067d59da298f52928a00e080aa5925efc3e96ad4fb40da69479b",
+          "sha1": "dccbd18f9d6610835b2d3fd45795eba6b5b4850e",
+          "md5": "5d0b5973f61a4e33d8c4f49aa7ee4e2c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "gs.mclo",
+          "module": "api",
+          "version": {
+            "requires": "6.2.1"
+          },
+          "excludes": [
+            {
+              "group": "com.google.code.gson",
+              "module": "gson"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "loggy-mclogface-neoforge-0.2.2.jar",
+          "url": "loggy-mclogface-neoforge-0.2.2.jar",
+          "size": 134987,
+          "sha512": "84b47268ad5cccda36d34d5c6d00ad8f9f65a49441439569aafcead22ec395d7b978ac55e70f37853ea1ea7a1fd8e35cece6774d13372eb34c34a4ecac33ea1a",
+          "sha256": "4c7cf8ff855a067d59da298f52928a00e080aa5925efc3e96ad4fb40da69479b",
+          "sha1": "dccbd18f9d6610835b2d3fd45795eba6b5b4850e",
+          "md5": "5d0b5973f61a4e33d8c4f49aa7ee4e2c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "loggy-mclogface-neoforge-0.2.2-sources.jar",
+          "url": "loggy-mclogface-neoforge-0.2.2-sources.jar",
+          "size": 26223,
+          "sha512": "7236daad55cf5cbf43a6201c5c805d75ddf28b73d3265ba3ea470c2387f1017e039f8f375c5bcd6cd0887f60c689840675bd4c2aa188734d09c77569cef56d7d",
+          "sha256": "a2a92e5f72612e8131ca975f550c294131e8b62624ec6e54a5b2fdb9489aa9aa",
+          "sha1": "5b1f86d4c961cf730e0c5a0a96d9b84987052856",
+          "md5": "8d3e7081b8fb1f6f044ad8cbe86f4792"
+        }
+      ]
+    }
+  ]
+}
