@@ -81,6 +81,31 @@ The build stages both artifacts under `build/maven-repository` and tests each
 dependency graph in a separate JVM. The Pages release job publishes both artifacts together. Shared code lives in `src/main` and `src/sharedClient`.
 The two builds compile different LoggyPlatform implementations into their jars.
 
+## Compatibility when multiple mods embed Loggy
+
+Only major releases may remove public API or introduce breaking changes.
+This rule applies even during 0.x. Within a major version, Loggy preserves
+source and binary compatibility for existing providers.
+
+- **Patch releases** fix bugs without changing the public API.
+- **Minor releases** may add or deprecate API. Deprecated API must keep
+  working until at least the next major release.
+
+Pin the exact Loggy version you build and embed as a nested mod. At runtime,
+declare the minimum version your mod needs and exclude the next major release.
+For example, a mod requiring at least 0.2.2 should use these ranges.
+
+| Loader | Dependency on `loggy` |
+| --- | --- |
+| Fabric (`fabric.mod.json`) | `">=0.2.2 <1.0.0"` |
+| NeoForge (`neoforge.mods.toml`) | `versionRange="[0.2.2,1.0.0)"` |
+
+On NeoForge, check that the generated Jar-in-Jar metadata also permits the
+same version range. If one mod embeds 0.2.2 and another embeds 0.3.0, both
+can share 0.3.0 when all constraints allow it. Verify the packaged mods
+together on each loader. Check the startup log for a single Loggy instance
+and run `/loggy list` to confirm each provider appears once.
+
 ## Use Loggy from another Fabric mod
 
 Add the Maven repository that hosts Loggy, then use Loom's mod dependency and
