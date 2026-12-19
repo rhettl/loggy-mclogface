@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="loggy"
+version="${version}"
+displayName="Loggy McLogface"
+description="Server troubleshooting reports and registered mod diagnostics."
+
+[[dependencies.loggy]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.215,21.2)"
+side="BOTH"
+
+[[dependencies.loggy]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"

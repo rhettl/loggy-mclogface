@@ -1,13 +1,13 @@
 # Loggy McLogface
 
-A Fabric server troubleshooting mod named in the spirit of Boaty McBoatface.
+A Fabric and NeoForge server troubleshooting mod named in the spirit of Boaty McBoatface.
 The public provider API is established; the command and reporting runtime is
 being integrated against the [implementation contract](docs/CONTRACT.md).
 Administrators use `/loggy list` to see registered targets and
 `/loggy report <target>` to prepare and upload a report; `minecraft`, each
 registered provider ID, and `all` are valid targets.
 
-Loggy targets Java 21, Fabric, and Minecraft 1.21.1. The source repository is
+Loggy targets Java 21 and Minecraft 1.21.1 on Fabric or NeoForge 21.1.215. The source repository is
 [`rhettl/loggy-mclogface`](https://github.com/rhettl/loggy-mclogface). Its public
 Maven coordinates are `io.github.rhettl:loggy-mclogface:<version>`; the initial
 release is not published yet while the reporting runtime is integrated.
@@ -66,6 +66,19 @@ The local repository is written to `build/maven-repository/`. It contains the
 remapped runtime JAR, remapped sources JAR, and Maven POM. The check workflow
 builds and tests pull requests and release tags; a separate workflow handles
 publication.
+
+## Loader builds
+
+Run `./gradlew build` for both loaders. The Fabric jar remains in `build/libs` and
+the NeoForge jar is in `neoforge/build/libs`. Install only the matching jar.
+Neither loader requires Architectury API. The server command and chat link work
+without a client companion. Clipboard notification requires a negotiated channel.
+
+The build stages both artifacts under `build/maven-repository` and tests each
+dependency graph in a separate JVM. The local NeoForge coordinate is
+`io.github.rhettl:loggy-mclogface-neoforge`. The Pages release job still
+targets the Fabric artifact. Shared code lives in `src/main` and `src/sharedClient`.
+The two builds compile different LoggyPlatform implementations into their jars.
 
 ## Use Loggy from another Fabric mod
 

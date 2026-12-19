@@ -2,7 +2,6 @@ package io.github.rhettl.loggy.internal;
 
 import io.github.rhettl.loggy.api.DiagnosticContext;
 import io.github.rhettl.loggy.api.Loggy;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.repository.Pack;
@@ -50,10 +49,7 @@ final class ReportCollector {
         List<String> lines = new ArrayList<>();
         List<String> findings = new ArrayList<>();
         lines.add("Minecraft: " + SharedConstants.getCurrentVersion().getName());
-        lines.add("Fabric Loader: " + FabricLoader.getInstance().getModContainer("fabricloader")
-                .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("unknown"));
-        lines.add("Loggy: " + FabricLoader.getInstance().getModContainer("loggy")
-                .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("unknown"));
+        LoggyPlatform.addVersions(lines);
         lines.add("Java: " + Runtime.version().toString() + " (" + System.getProperty("java.vendor", "unknown") + ")");
         lines.add("OS: " + System.getProperty("os.name", "unknown") + " / " + System.getProperty("os.arch", "unknown"));
         lines.add("Available processors: " + Runtime.getRuntime().availableProcessors());
@@ -61,10 +57,7 @@ final class ReportCollector {
         lines.add("JVM memory bytes (used / committed / max): " + (runtime.totalMemory() - runtime.freeMemory()) + " / "
                 + runtime.totalMemory() + " / " + runtime.maxMemory());
         lines.add("Loaded mods:");
-        FabricLoader.getInstance().getAllMods().stream()
-                .sorted(java.util.Comparator.comparing(m -> m.getMetadata().getId()))
-                .forEach(mod -> lines.add("- " + mod.getMetadata().getId() + " | " + mod.getMetadata().getName()
-                        + " | " + mod.getMetadata().getVersion().getFriendlyString()));
+        LoggyPlatform.addMods(lines);
         lines.add("Enabled datapacks:");
         for (Pack pack : server.getPackRepository().getSelectedPacks()) {
             lines.add("- " + pack.getId() + " | " + pack.getTitle().getString());

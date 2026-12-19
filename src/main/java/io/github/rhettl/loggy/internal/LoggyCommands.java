@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.MinecraftServer;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -184,14 +183,7 @@ public final class LoggyCommands {
         dispatch(server, source, () -> {
             // Notify only the player who requested this report, never the console's
             // or dedicated server host's clipboard. Older/vanilla clients use [copy].
-            var player = source.getPlayer();
-            if (player != null && ServerPlayNetworking.canSend(player, ReportReadyPayload.TYPE)) {
-                try {
-                    ServerPlayNetworking.send(player, new ReportReadyPayload(url));
-                } catch (RuntimeException notificationFailure) {
-                    LOGGER.debug("Could not send Loggy clipboard notification", notificationFailure);
-                }
-            }
+            ReportDelivery.notify(source.getPlayer(), url, LoggyPlatform::canSend, LoggyPlatform::send);
             return Component.empty()
                 .append(Component.literal("Loggy report uploaded." + path + "\n"))
                 .append(Component.literal(url).withStyle(style -> style

@@ -23,6 +23,8 @@ loom {
         }
     }
 }
+sourceSets.main { java.srcDir("src/fabric/java") }
+sourceSets["client"].java.srcDir("src/sharedClient/java")
 repositories { mavenCentral() }
 dependencies {
     minecraft("com.mojang:minecraft:${property("minecraft_version")}")
@@ -86,9 +88,22 @@ publishing {
 val verifyPublishedConsumer by tasks.registering(Exec::class) {
     group = "verification"
     description = "Loads Loggy and mclo.gs through the published Maven dependency graph"
-    dependsOn("publishMavenJavaPublicationToLocalMavenRepository")
+    dependsOn("publishMavenJavaPublicationToLocalMavenRepository", ":neoforge:publishMavenJavaPublicationToLocalMavenRepository")
     commandLine(file("gradlew").absolutePath, "--no-daemon", "-p",
-        file("verification/consumer").absolutePath, "run", "--quiet",
+        file("verification/consumer").absolutePath, "run", "runNeoForge", "--quiet",
+        "-PneoRepository=${layout.buildDirectory.dir("maven-repository").get().asFile.toURI()}",
         "-PloggyVersion=${project.version}", "-PloggyRepository=$localPublicationRepository")
 }
 tasks.check { dependsOn(verifyPublishedConsumer) }
+
+// Test the actual distribution rather than the unremapped classes directory.
+allprojects {
+    plugins.withId("dev.architectury.loom") {
+        tasks.withType<Test>().configureEach {
+            val distribution = tasks.named<AbstractArchiveTask>("remapJar").flatMap { it.archiveFile }
+            inputs.file(distribution)
+            systemProperty("loggy.loader", if (project == rootProject) "fabric" else "neoforge")
+            systemProperty("loggy.jar", distribution.get().asFile.absolutePath)
+        }
+    }
+}
